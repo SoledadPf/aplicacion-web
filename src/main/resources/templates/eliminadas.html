@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitudes Eliminadas</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="main-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="page-title">Historial de Solicitudes Eliminadas</h2>
+        <div class="actions">
+            <a th:href="@{/solicitudes}" class="btn-secondary">Volver a solicitudes</a>
+        </div>
+    </div>
+
+    <p class="small-muted">Aquí se registran las solicitudes que fueron eliminadas, con motivo y fecha.</p>
+
+    <div th:if="${#lists.isEmpty(eliminadas)}" class="empty-state">
+        <p class="small-muted">No hay solicitudes eliminadas.</p>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(eliminadas)}">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Detalle</th>
+                <th>Motivo</th>
+                <th>Fecha Eliminación</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="elim : ${eliminadas}">
+                <td th:text="${elim.id}"></td>
+                <td th:text="${elim.codigo}"></td>
+                <td th:text="${elim.detalle}"></td>
+                <td th:text="${elim.motivo}"></td>
+                <td th:text="${#temporals.format(elim.fechaEliminacion, 'dd/MM/yyyy HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

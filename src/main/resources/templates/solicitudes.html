@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Solicitudes</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<div class="main-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2 class="page-title">Gestión de Solicitudes</h2>
+        <div class="actions">
+            <a th:href="@{/solicitudes/eliminadas}" class="btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;">Ver eliminadas</a>
+            <form th:action="@{/logout}" method="post" style="margin-left:8px;">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                <button type="submit" class="btn-secondary">Cerrar sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="form-section">
+        <h3>Registrar Nueva Solicitud</h3>
+        <form th:action="@{/solicitudes/crear}" method="post">
+            <label for="codigo">Código:</label>
+            <input type="text" id="codigo" name="codigo" required>
+
+            <label for="detalle">Detalle:</label>
+            <input type="text" id="detalle" name="detalle" required>
+
+            <button type="submit">Registrar</button>
+        </form>
+    </section>
+
+    <section class="form-section">
+        <h3>Eliminar Solicitud</h3>
+        <form th:action="@{/solicitudes/eliminar}" method="post">
+            <label for="id">ID Solicitud:</label>
+            <input type="number" id="id" name="id" required>
+
+            <label for="motivo">Motivo:</label>
+            <input type="text" id="motivo" name="motivo" required>
+
+            <button type="submit">Eliminar</button>
+        </form>
+    </section>
+
+    <section>
+        <h3>Listado de Solicitudes</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Código</th>
+                <th>Detalle</th>
+                <th>Fecha Registro</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="sol : ${solicitudes}">
+                <td th:text="${sol.id}"></td>
+                <td th:text="${sol.codigo}"></td>
+                <td th:text="${sol.detalle}"></td>
+                <td th:text="${#temporals.format(sol.fechaRegistro, 'dd/MM/yyyy HH:mm')}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+</body>
+</html>

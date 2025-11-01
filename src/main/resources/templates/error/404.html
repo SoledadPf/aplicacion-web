@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title th:text="(${status} ?: 500) + ' · ' + (${error} ?: 'Error')">Error</title>
+    <link rel="stylesheet" href="/css/error.css">
+</head>
+<body>
+    <main class="card" role="main" aria-labelledby="titulo-error">
+        <header>
+            <div class="badge" aria-hidden="true">E</div>
+            <div class="badge" aria-hidden="true" th:text="${status} ?: 500">500</div>
+            <div>
+                <h1 id="titulo-error" th:text="${error} ?: 'Ha ocurrido un error'">Ha ocurrido un error</h1>
+                <p class="lead">Perdón por las molestias. Estamos trabajando para solucionarlo.</p>
+            </div>
+        </header>
+
+        <div class="notice" role="alert" aria-live="polite" th:if="${message}" th:text="${message}">Mensaje de error</div>
+
+        <dl>
+            <dt>Ruta</dt>
+            <dd th:text="${path} ?: 'Desconocida'">Desconocida</dd>
+
+            <dt>Fecha</dt>
+            <dd th:text="${#dates.format(timestamp, 'yyyy-MM-dd HH:mm:ss')} ?: ${timestamp}">--</dd>
+
+            <dt>Estado</dt>
+            <dd>
+                <span th:text="${status} ?: 500">500</span>
+            </dd>
+        </dl>
+
+        <details th:if="${trace}">
+            <summary>Detalles técnicos</summary>
+            <pre th:text="${trace}">trace</pre>
+        </details>
+
+        <div class="actions">
+            <a class="btn primary" href="/login">Ir al inicio</a>
+        </div>
+    </main>
+</body>
+</html>
